@@ -172,4 +172,11 @@ export const handlers = [
             "C3": ""
         }}]);
   }),
+
+  http.get('/api/games/:game_id/stats', () => {
+    return HttpResponse.json({
+      min: 0.25,
+      max: 3
+    });
+  }),
 ]
