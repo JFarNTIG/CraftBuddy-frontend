@@ -172,4 +172,10 @@ export const handlers = [
             "C3": ""
         }}]);
   }),
+  http.get('/api/games/:game_id/items/:item_id/amountCraftable', () => {
+    return HttpResponse.json({
+      item: "Item 1",
+      "amount craftable": 0,
+    });
+  }),
 ]
