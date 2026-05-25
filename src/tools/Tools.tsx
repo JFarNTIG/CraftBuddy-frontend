@@ -2,6 +2,7 @@ import type { Tool } from "../interfaces/tools.interface";
 import ToolBrowseItem from "./ToolBrowseItems";
 import ToolIngredientsFor from "./ToolIngredientsFor";
 import ToolCraftingGrid from "./ToolCraftingGrid";
+import ToolAmountCraftable from "./ToolAmountCraftable";
 
 export const tools: Tool[] = [
   {
@@ -24,5 +25,12 @@ export const tools: Tool[] = [
     description: 'Browse items and crafting grid recipes',
     long_desc: 'Display the crafting grid recipe for a chosen item',
     renderToolContent: ToolCraftingGrid
+  },
+  {
+    id: 'Amount Craftable',
+    name: 'Amount Craftable Calculator',
+    description: 'Calculate amount of items craftable with available ingredients',
+    long_desc: 'Calculate the amount of a certain item with the available ingredients in your inventory',
+    renderToolContent: ToolAmountCraftable
   }
 ];
