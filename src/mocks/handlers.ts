@@ -172,4 +172,25 @@ export const handlers = [
             "C3": ""
         }}]);
   }),
+  http.get<{ game_id: string }>('/api/games/:game_id/crafting_plan', () => {
+    return HttpResponse.json(
+      [
+        {
+          "ingredients": {
+            "Item 1": "1",
+            "Item 2": "2",
+            "Item 3": "3",
+            "Item 4": "4",
+            "Item 5": "5"
+          },
+          "leftovers": {
+            "Item 6": "6",
+            "Item 7": "7",
+            "Item 8": "8"
+          }
+        }
+      ]
+    )
+
+  })
 ]
