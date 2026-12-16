@@ -120,8 +120,7 @@ export default function ToolIngredientsFor({ game }: ToolProps) {
                   <div>
                     <Text mt="md">Recursive</Text>
                       <Text size="sm" c="dimmed">
-                        If <i>recursive</i> is set, then intermediate recipes inbetween <i>ingredient</i>
-                        and <i>product</i> will also be considered.
+                        If <i>recursive</i> is set, then intermediate recipes inbetween <i>ingredient</i> and <i>product</i> will also be considered.
                       </Text>
                   </div>
                 </GridCol>
