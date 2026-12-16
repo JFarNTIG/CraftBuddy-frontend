@@ -8,7 +8,7 @@ import {
   Center,
   useMantineTheme,
   Switch,
-  Group,
+  GridCol,
 } from '@mantine/core';
 import ItemListPanel from '../components/ItemListPanel';
 import AmountNeededForItem from '../components/AmountNeededForItem';
@@ -112,39 +112,52 @@ export default function ToolIngredientsFor({ game }: ToolProps) {
                   </Box>
                 </Center>
               )}
-
-              {/* Toggle Recursive */}
-              <Switch
-                mt="md"
-                checked={toggleRecursive}
-                onChange={(event) => setToggleRecursive(event.currentTarget.checked)}
-                withThumbIndicator={false}
-                labelPosition="left"
-                label="Recursive"
-                description="If `recursive` is set, then intermediate recipes inbetween 
-                  `ingredient` and `product` will also be considered."
-                size="md"
-                radius="xs"
-              />
               
-              {/* Swap Button */}
-              <Group justify="apart" align="flex-end">
-                <div>
-                  <Text mt="lg">Swap</Text>
-                  <Text size="sm" c="dimmed">Swap items between ingredient and product.</Text>
-                </div>
+              {/* Settings */}
+              <Grid>
+                {/* Toggle Recursive */}
+                <GridCol span={10}>
+                  <div>
+                    <Text mt="md">Recursive</Text>
+                      <Text size="sm" c="dimmed">
+                        If <i>recursive</i> is set, then intermediate recipes inbetween <i>ingredient</i>
+                        and <i>product</i> will also be considered.
+                      </Text>
+                  </div>
+                </GridCol>
+                <GridCol span={2}>
+                <Switch
+                  mt="lg"
+                  checked={toggleRecursive}
+                  onChange={(event) => setToggleRecursive(event.currentTarget.checked)}
+                  withThumbIndicator={false}
+                  size="md"
+                  radius="xs"
+                />
+                </GridCol>
 
-                <ActionIcon
-                  size="xl"
-                  onClick={() => {
-                    setSelectedIngredient(selectedProduct);
-                    setSelectedProduct(selectedIngredient);
-                  }}
-                  disabled={!selectedIngredient && !selectedProduct}
-                >
-                  <Text size="xl" fw={700}>⇄</Text>
-                </ActionIcon>
-              </Group>
+                {/* Swap Button */}
+                <GridCol span={10}>
+                  <div>
+                    <Text mt="md">Swap</Text>
+                    <Text size="sm" c="dimmed">Swap items between ingredient and product.</Text>
+                  </div>
+                </GridCol>
+
+                <GridCol span={2}>
+                  <ActionIcon
+                  mt="lg"
+                    size="xl"
+                    onClick={() => {
+                      setSelectedIngredient(selectedProduct);
+                      setSelectedProduct(selectedIngredient);
+                    }}
+                    disabled={!selectedIngredient && !selectedProduct}
+                  >
+                    <Text size="xl" fw={700}>⇄</Text>
+                  </ActionIcon>
+                </GridCol>
+              </Grid>
             </Box>
           </Paper>
         </Grid.Col>
